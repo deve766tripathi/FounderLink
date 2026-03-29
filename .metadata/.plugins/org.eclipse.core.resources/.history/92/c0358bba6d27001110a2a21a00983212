@@ -1,0 +1,65 @@
+package in.capgemini.investment_service.service.impl;
+
+import in.capgemini.investment_service.dto.InvestmentRequestDTO;
+import in.capgemini.investment_service.entity.Investment;
+import in.capgemini.investment_service.repository.InvestmentRepository;
+import in.capgemini.investment_service.service.InvestmentService;
+import in.capgemini.investment_service.exception.ResourceNotFoundException;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Service;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.List;
+
+@Service
+public class InvestmentServiceImpl implements InvestmentService {
+
+    private static final Logger logger = LoggerFactory.getLogger(InvestmentServiceImpl.class);
+
+    @Autowired
+    private InvestmentRepository repo;
+
+    @Override
+    public Investment createInvestment(InvestmentRequestDTO dto, Authentication auth) {
+
+        logger.info("Investment request by {}", auth.getName());
+
+        Investment inv = new Investment();
+        inv.setStartupId(dto.getStartupId());
+        inv.setAmount(dto.getAmount());
+        inv.setInvestorEmail(auth.getName());
+        inv.setStatus("PENDING");
+
+        Investment saved = repo.save(inv);
+
+        logger.info("Investment created with id {}", saved.getId());
+
+        return saved;
+    }
+
+    @Override
+    public List<Investment> getByStartup(Long startupId) {
+
+        logger.info("Fetching investments for startup {}", startupId);
+
+        List<Investment> list = repo.findByStartupId(startupId);
+
+        if (list.isEmpty()) {
+            throw new ResourceNotFoundException("No investments found for startup");
+        }
+
+        return list;
+    }
+
+    @Override
+    public List<Investment> getByInvestor(Authentication auth) {
+
+        logger.info("Fetching investments for investor {}", auth.getName());
+
+        return repo.findByInvestorEmail(auth.getName());
+    }
+}

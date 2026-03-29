@@ -1,0 +1,27 @@
+package in.capgemini.team_service.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import in.capgemini.team_service.entity.Team;
+import in.capgemini.team_service.repository.TeamRepository;
+
+@RestController
+@RequestMapping("/teams")
+public class TeamController {
+
+    @Autowired
+    private TeamRepository repo;
+
+    @PostMapping("/join")
+    public Team join(@RequestBody Team team) {
+        return repo.save(team);
+    }
+
+    @GetMapping("/startup/{id}")
+    public List<Team> get(@PathVariable Long id) {
+        return repo.findByStartupId(id);
+    }
+}

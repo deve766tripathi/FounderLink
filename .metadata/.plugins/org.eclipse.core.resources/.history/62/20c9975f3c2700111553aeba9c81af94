@@ -1,0 +1,57 @@
+package in.capgemini.startup_service.service.impl;
+
+import in.capgemini.startup_service.entity.Startup;
+import in.capgemini.startup_service.entity.Investment;
+import in.capgemini.startup_service.entity.CoFounder;
+import in.capgemini.startup_service.repository.StartupRepository;
+import in.capgemini.startup_service.repository.InvestmentRepository;
+import in.capgemini.startup_service.repository.CoFounderRepository;
+import in.capgemini.startup_service.service.StartupService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class StartupServiceImpl implements StartupService {
+
+    @Autowired
+    private StartupRepository startupRepository;
+
+    @Autowired
+    private InvestmentRepository investmentRepository;
+
+    @Autowired
+    private CoFounderRepository coFounderRepository;
+
+    // ✅ Founder → Create Startup
+    @Override
+    public Startup createStartup(Startup startup, Authentication auth) {
+        startup.setCreatedBy(auth.getName());
+        return startupRepository.save(startup);
+    }
+
+    // 💰 Investor → Invest
+    @Override
+    public Investment invest(Long startupId, Investment inv, Authentication auth) {
+        inv.setStartupId(startupId);
+        inv.setInvestorEmail(auth.getName());
+        return investmentRepository.save(inv);
+    }
+
+    // 🤝 Co-founder → Join
+    @Override
+    public CoFounder join(Long startupId, CoFounder coFounder, Authentication auth) {
+        coFounder.setStartupId(startupId);
+        coFounder.setCoFounderEmail(auth.getName());
+        return coFounderRepository.save(coFounder);
+    }
+
+    // 🔍 Public → View
+    @Override
+    public List<Startup> getAllStartups() {
+        return startupRepository.findAll();
+    }
+}

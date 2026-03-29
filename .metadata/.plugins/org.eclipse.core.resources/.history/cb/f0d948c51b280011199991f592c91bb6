@@ -1,0 +1,72 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  profiles:
+    active: local
+
+  cloud:
+    gateway:
+      routes:
+
+        # 🔐 AUTH SERVICE
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+
+        # 🧪 TEST
+        - id: test-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/test/**
+
+        # 🚀 STARTUP SERVICE
+        - id: startup-service
+          uri: lb://STARTUP-SERVICE
+          predicates:
+            - Path=/startup/**
+
+        # 🔥 SWAGGER ROUTE (IMPORTANT)
+        - id: startup-swagger
+          uri: lb://STARTUP-SERVICE
+          predicates:
+            - Path=/v3/api-docs/**, /swagger-ui/**
+
+        # 👥 USER SERVICE
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/users/**
+
+        # 💰 INVESTMENT SERVICE
+        - id: investment-service
+          uri: lb://INVESTMENT-SERVICE
+          predicates:
+            - Path=/investments/**
+
+        # 🤝 TEAM SERVICE
+        - id: team-service
+          uri: lb://TEAM-SERVICE
+          predicates:
+            - Path=/teams/**
+
+        # 💬 MESSAGING SERVICE
+        - id: messaging-service
+          uri: lb://MESSAGING-SERVICE
+          predicates:
+            - Path=/messages/**
+
+        # 🔔 NOTIFICATION SERVICE
+        - id: notification-service
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/notifications/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

@@ -1,0 +1,119 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+
+        # 🔐 AUTH SERVICE
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=1
+
+        # 🚀 STARTUP SERVICE
+        - id: startup-service
+          uri: lb://STARTUP-SERVICE
+          predicates:
+            - Path=/startup/**
+          filters:
+            - StripPrefix=1
+
+        # 🔥 STARTUP SWAGGER
+        - id: startup-swagger
+          uri: lb://STARTUP-SERVICE
+          predicates:
+            - Path=/startup/swagger-ui/**, /startup/v3/api-docs
+          filters:
+            - StripPrefix=1
+
+        # 👥 USER SERVICE
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/users/**
+          filters:
+            - StripPrefix=1
+
+        # 🔥 USER SWAGGER
+        - id: user-swagger
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/users/swagger-ui/**, /users/v3/api-docs
+          filters:
+            - StripPrefix=1
+
+        # 💰 INVESTMENT SERVICE
+        - id: investment-service
+          uri: lb://INVESTMENT-SERVICE
+          predicates:
+            - Path=/investments/**
+          filters:
+            - StripPrefix=1
+
+        # 🔥 INVESTMENT SWAGGER
+        - id: investment-swagger
+          uri: lb://INVESTMENT-SERVICE
+          predicates:
+            - Path=/investments/swagger-ui/**, /investments/v3/api-docs
+          filters:
+            - StripPrefix=1
+
+        # 🤝 TEAM SERVICE
+        - id: team-service
+          uri: lb://TEAM-SERVICE
+          predicates:
+            - Path=/teams/**
+          filters:
+            - StripPrefix=1
+
+        # 🔥 TEAM SWAGGER
+        - id: team-swagger
+          uri: lb://TEAM-SERVICE
+          predicates:
+            - Path=/teams/swagger-ui/**, /teams/v3/api-docs
+          filters:
+            - StripPrefix=1
+
+        # 💬 MESSAGING SERVICE
+        - id: messaging-service
+          uri: lb://MESSAGING-SERVICE
+          predicates:
+            - Path=/messages/**
+          filters:
+            - StripPrefix=1
+
+        # 🔥 MESSAGING SWAGGER
+        - id: messaging-swagger
+          uri: lb://MESSAGING-SERVICE
+          predicates:
+            - Path=/messages/swagger-ui/**, /messages/v3/api-docs
+          filters:
+            - StripPrefix=1
+
+        # 🔔 NOTIFICATION SERVICE
+        - id: notification-service
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/notifications/**
+          filters:
+            - StripPrefix=1
+
+        # 🔥 NOTIFICATION SWAGGER
+        - id: notification-swagger
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/notifications/swagger-ui/**, /notifications/v3/api-docs
+          filters:
+            - StripPrefix=1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

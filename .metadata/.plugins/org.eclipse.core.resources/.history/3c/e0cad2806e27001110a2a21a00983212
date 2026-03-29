@@ -1,0 +1,11 @@
+package in.capgemini.team_service.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import in.capgemini.team_service.entity.Team;
+
+public interface TeamRepository extends JpaRepository<Team, Long> {
+    List<Team> findByStartupId(Long startupId);
+}

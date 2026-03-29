@@ -1,0 +1,9 @@
+package in.capgemini.investment_service.service;
+
+import in.capgemini.investment_service.entity.Investment;
+import java.util.List;
+
+public interface InvestmentService {
+    Investment create(Investment inv);
+    List<Investment> getByStartup(Long id);
+}

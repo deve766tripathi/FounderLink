@@ -1,0 +1,131 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+      routes:
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=1
+
+        - id: startup-swagger
+          uri: lb://STARTUP-SERVICE
+          predicates:
+            - Path=/startup/swagger-ui/**, /startup/v3/api-docs/**, /startup/swagger-ui.html
+          filters:
+            - StripPrefix=1
+            - AddRequestHeader=X-Forwarded-Prefix,/startup
+
+        - id: startup-service
+          uri: lb://STARTUP-SERVICE
+          predicates:
+            - Path=/startup/**
+          filters:
+            - StripPrefix=1
+
+        - id: user-swagger
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/users/swagger-ui/**, /users/v3/api-docs/**, /users/swagger-ui.html
+          filters:
+            - StripPrefix=1
+            - AddRequestHeader=X-Forwarded-Prefix,/users
+
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/users/**
+          filters:
+            - StripPrefix=1
+
+        - id: investment-swagger
+          uri: lb://INVESTMENT-SERVICE
+          predicates:
+            - Path=/investments/swagger-ui/**, /investments/v3/api-docs/**, /investments/swagger-ui.html
+          filters:
+            - StripPrefix=1
+            - AddRequestHeader=X-Forwarded-Prefix,/investments
+
+        - id: investment-service
+          uri: lb://INVESTMENT-SERVICE
+          predicates:
+            - Path=/investments/**
+          filters:
+            - StripPrefix=1
+
+        - id: team-swagger
+          uri: lb://TEAM-SERVICE
+          predicates:
+            - Path=/teams/swagger-ui/**, /teams/v3/api-docs/**, /teams/swagger-ui.html
+          filters:
+            - StripPrefix=1
+            - AddRequestHeader=X-Forwarded-Prefix,/teams
+
+        - id: team-service
+          uri: lb://TEAM-SERVICE
+          predicates:
+            - Path=/teams/**
+          filters:
+            - StripPrefix=1
+
+        - id: messaging-swagger
+          uri: lb://MESSAGING-SERVICE
+          predicates:
+            - Path=/messages/swagger-ui/**, /messages/v3/api-docs/**, /messages/swagger-ui.html
+          filters:
+            - StripPrefix=1
+            - AddRequestHeader=X-Forwarded-Prefix,/messages
+
+        - id: messaging-service
+          uri: lb://MESSAGING-SERVICE
+          predicates:
+            - Path=/messages/**
+          filters:
+            - StripPrefix=1
+
+        - id: notification-swagger
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/notifications/swagger-ui/**, /notifications/v3/api-docs/**, /notifications/swagger-ui.html
+          filters:
+            - StripPrefix=1
+            - AddRequestHeader=X-Forwarded-Prefix,/notifications
+
+        - id: notification-service
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/notifications/**
+          filters:
+            - StripPrefix=1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: auth-service
+        url: /auth/v3/api-docs
+      - name: cd 
+        url: /startup/v3/api-docs
+      - name: user-service
+        url: /users/v3/api-docs
+      - name: investment-service
+        url: /investments/v3/api-docs
+      - name: team-service
+        url: /teams/v3/api-docs
+      - name: messaging-service
+        url: /messages/v3/api-docs
+      - name: cd 
+        url: /notifications/v3/api-docs

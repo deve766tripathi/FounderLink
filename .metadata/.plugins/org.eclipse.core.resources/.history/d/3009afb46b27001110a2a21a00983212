@@ -1,0 +1,51 @@
+package in.capgemini.user_service.service.impl;
+
+import in.capgemini.user_service.dto.UserRequestDTO;
+import in.capgemini.user_service.entity.UserProfile;
+import in.capgemini.user_service.repository.UserRepository;
+import in.capgemini.user_service.service.UserService;
+import in.capgemini.user_service.exception.ResourceNotFoundException;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.List;
+
+@Service
+public class UserServiceImpl implements UserService {
+
+    private static final Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
+
+    @Autowired
+    private UserRepository repo;
+
+    @Override
+    public UserProfile create(UserRequestDTO dto) {
+        logger.info("Creating user: {}", dto.getEmail());
+
+        UserProfile user A= new UserProfile();
+        user.setName(dto.getName());
+        user.setEmail(dto.getEmail());
+        user.setSkills(dto.getSkills());
+        user.setExperience(dto.getExperience());
+        user.setBio(dto.getBio());
+
+        return repo.save(user);
+    }
+
+    @Override
+    public UserProfile getById(Long id) {
+        logger.info("Fetching user: {}", id);
+
+        return repo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    }
+
+    @Override
+    public List<UserProfile> getAll() {
+        return repo.findAll();
+    }
+}

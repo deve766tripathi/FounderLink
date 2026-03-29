@@ -1,0 +1,18 @@
+package in.capgemini.team_service.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+public class TeamInviteDTO {
+
+    @NotNull(message = "Startup ID required")
+    private Long startupId;
+
+    @NotBlank(message = "User email required")
+    private String userEmail;
+
+    @NotBlank(message = "Role required")
+    private String role;
+}

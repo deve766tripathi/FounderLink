@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  profiles:
+    active: local
+
+  cloud:
+    gateway:
+      routes:
+
+        # 🔐 AUTH SERVICE
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+
+        # 🧪 TEST (optional)
+        - id: test-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/test/**
+
+        # 🚀 STARTUP SERVICE (🔥 ADD THIS)
+        - id: startup-service
+          uri: lb://STARTUP-SERVICE
+          predicates:
+            - Path=/startup/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

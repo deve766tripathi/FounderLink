@@ -1,0 +1,40 @@
+package in.capgemini.auth_service.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import in.capgemini.auth_service.entities.User;
+import in.capgemini.auth_service.repository.UserRepository;
+import in.capgemini.auth_service.security.JwtUtil;
+
+@Service
+public class AuthService {
+
+    @Autowired
+    private UserRepository repo;
+
+    @Autowired
+    private BCryptPasswordEncoder encoder;
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    // ✅ REGISTER
+    public User register(User user) {
+        user.setPassword(encoder.encode(user.getPassword()));
+        return repo.save(user);
+    }
+
+    // ✅ LOGIN
+    public String login(LoginRequest request) {
+
+        User user = repo.findByEmail(request.getEmail());
+
+        if (user == null || !encoder.matches(request.getPassword(), user.getPassword())) {
+            throw new RuntimeException("Invalid credentials");
+        }
+
+        return jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+    }
+}

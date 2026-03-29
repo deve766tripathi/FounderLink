@@ -1,0 +1,11 @@
+package in.capgemini.user_service.service;
+
+import in.capgemini.user_service.entity.UserProfile;
+import java.util.List;
+
+public interface UserService {
+    UserProfile create(UserProfile user);
+    UserProfile update(Long id, UserProfile user);
+    UserProfile getById(Long id);
+    List<UserProfile> getAll();
+}

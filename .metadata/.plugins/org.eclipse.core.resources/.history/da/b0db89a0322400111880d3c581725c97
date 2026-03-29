@@ -1,0 +1,5 @@
+package in.capgemini.auth_service.service;
+
+public class AuthService {
+
+}

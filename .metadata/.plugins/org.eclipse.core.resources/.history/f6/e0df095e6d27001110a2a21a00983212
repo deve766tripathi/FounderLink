@@ -1,0 +1,19 @@
+package in.capgemini.investment_service.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+public class Investment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Long startupId;
+    private String investorEmail;
+    private double amount;
+    private String status; 
+    // PENDING, APPROVED, etc.
+}

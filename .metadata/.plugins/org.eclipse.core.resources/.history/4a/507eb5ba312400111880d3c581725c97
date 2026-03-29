@@ -1,0 +1,5 @@
+package in.capgemini.auth_service.entities;
+
+public class User {
+
+}

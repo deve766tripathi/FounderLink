@@ -1,0 +1,31 @@
+package in.capgemini.investment_service.security;
+
+import org.springframework.context.annotation.*;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+
+    @Bean
+    public HeaderAuthFilter filter() {
+        return new HeaderAuthFilter();
+    }
+
+    @Bean
+    public SecurityFilterChain security(HttpSecurity http) throws Exception {
+
+        http
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/investments/**").authenticated()
+                .anyRequest().permitAll()
+            )
+            .addFilterBefore(filter(), UsernamePasswordAuthenticationFilter.class);
+
+        return http.build();
+    }
+}

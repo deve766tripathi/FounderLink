@@ -1,0 +1,53 @@
+package in.capgemini.startup_service.controller;
+
+import in.capgemini.startup_service.entities.Startup;
+import in.capgemini.startup_service.entities.Investment;
+import in.capgemini.startup_service.entit.CoFounder;
+import in.capgemini.startup_service.service.StartupService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/startup")
+public class StartupController {
+
+    @Autowired
+    private StartupService startupService;
+
+    // ✅ Founder → Create Startup
+    @PostMapping("/create")
+    @PreAuthorize("hasRole('FOUNDER')")
+    public Startup createStartup(@RequestBody Startup startup,
+                                Authentication auth) {
+        return startupService.createStartup(startup, auth);
+    }
+
+    // 💰 Investor → Invest
+    @PostMapping("/invest/{startupId}")
+    @PreAuthorize("hasRole('INVESTOR')")
+    public Investment invest(@PathVariable Long startupId,
+                            @RequestBody Investment inv,
+                            Authentication auth) {
+        return startupService.invest(startupId, inv, auth);
+    }
+
+    // 🤝 Co-founder → Join
+    @PostMapping("/join/{startupId}")
+    @PreAuthorize("hasRole('CO_FOUNDER')")
+    public CoFounder join(@PathVariable Long startupId,
+                         @RequestBody CoFounder coFounder,
+                         Authentication auth) {
+        return startupService.join(startupId, coFounder, auth);
+    }
+
+    // 🔍 Public → View all startups
+    @GetMapping("/all")
+    public List<Startup> getAll() {
+        return startupService.getAllStartups();
+    }
+}

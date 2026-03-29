@@ -1,0 +1,17 @@
+package in.capgemini.startup_service.entities;
+
+import jakarta.persistence.Entity;
+import lombok.Data;
+
+@Entity
+@Data
+public class Investment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Long startupId;
+    private String investorEmail;
+    private double amount;
+}

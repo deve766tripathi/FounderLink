@@ -1,0 +1,15 @@
+package in.capgemini.messaging_service.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class MessageRequestDTO {
+
+    @NotBlank(message = "Receiver email required")
+    private String receiverEmail;
+
+    @NotBlank(message = "Message content required")
+    private String content;
+    
+}

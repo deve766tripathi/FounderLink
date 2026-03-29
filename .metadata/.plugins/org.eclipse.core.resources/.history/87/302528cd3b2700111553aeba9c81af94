@@ -1,0 +1,20 @@
+package in.capgemini.startup_service.service;
+
+import com.founderlink.startupservice.entity.Startup;
+import com.founderlink.startupservice.entity.Investment;
+import com.founderlink.startupservice.entity.CoFounder;
+
+import org.springframework.security.core.Authentication;
+
+import java.util.List;
+
+public interface StartupService {
+
+    Startup createStartup(Startup startup, Authentication auth);
+
+    Investment invest(Long startupId, Investment investment, Authentication auth);
+
+    CoFounder join(Long startupId, CoFounder coFounder, Authentication auth);
+
+    List<Startup> getAllStartups();
+}

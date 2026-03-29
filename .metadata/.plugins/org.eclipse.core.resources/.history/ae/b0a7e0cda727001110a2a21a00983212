@@ -1,0 +1,13 @@
+package in.capgemini.notification_service.controller;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/notifications")
+public class NotificationController {
+
+    @PostMapping("/send")
+    public String sendNotification() {
+        return "Notification sent successfully";
+    }
+}

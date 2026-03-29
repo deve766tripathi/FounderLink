@@ -1,0 +1,23 @@
+package in.capgemini.investment_service.controller;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/investments")
+public class InvestmentController {
+
+    @PostMapping
+    public String createInvestment() {
+        return "Investment Created";
+    }
+
+    @GetMapping("/startup/{startupId}")
+    public String getByStartup(@PathVariable Long startupId) {
+        return "Investments for Startup: " + startupId;
+    }
+
+    @GetMapping("/investor/{investorId}")
+    public String getByInvestor(@PathVariable Long investorId) {
+        return "Investments for Investor: " + investorId;
+    }
+}

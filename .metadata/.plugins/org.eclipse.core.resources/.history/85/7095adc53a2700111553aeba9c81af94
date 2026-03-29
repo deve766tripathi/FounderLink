@@ -1,0 +1,5 @@
+package in.capgemini.startup_service.entities;
+
+public class Startup {
+
+}

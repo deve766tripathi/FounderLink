@@ -1,0 +1,32 @@
+package in.capgemini.user_service.controller;
+
+import in.capgemini.user_service.entity.UserProfile;
+import in.capgemini.user_service.service.UserService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+    @Autowired
+    private UserService service;
+
+    @PostMapping
+    public UserProfile create(@RequestBody UserProfile user) {
+        return service.create(user);
+    }
+
+    @GetMapping("/{id}")
+    public UserProfile get(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @GetMapping
+    public List<UserProfile> getAll() {
+        return service.getAll();
+    }
+}

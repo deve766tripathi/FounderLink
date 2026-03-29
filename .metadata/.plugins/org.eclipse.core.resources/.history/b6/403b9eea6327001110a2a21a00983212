@@ -1,0 +1,5 @@
+package in.capgemini.team_service.repository;
+
+public class TeamRepository {
+
+}

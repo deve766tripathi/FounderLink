@@ -1,0 +1,23 @@
+package in.capgemini.team_service.controller;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/teams")
+public class TeamController {
+
+    @PostMapping("/invite")
+    public String invite() {
+        return "Co-founder invited";
+    }
+
+    @PostMapping("/join")
+    public String join() {
+        return "Joined startup team";
+    }
+
+    @GetMapping("/startup/{startupId}")
+    public String getTeam(@PathVariable Long startupId) {
+        return "Team members for startup: " + startupId;
+    }
+}

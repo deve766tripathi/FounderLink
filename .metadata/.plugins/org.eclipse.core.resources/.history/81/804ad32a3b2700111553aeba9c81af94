@@ -1,0 +1,13 @@
+package in.capgemini.startup_service.entities;
+@Entity
+@Data
+public class CoFounder {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Long startupId;
+    private String coFounderEmail;
+    private String role;
+}

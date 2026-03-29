@@ -1,0 +1,89 @@
+package in.capgemini.startup_service.service.impl;
+
+import in.capgemini.startup_service.entities.Startup;
+import in.capgemini.startup_service.exception.DuplicateResourceException;
+import in.capgemini.startup_service.entities.Investment;
+import in.capgemini.startup_service.dto.CoFounderRequestDTO;
+import in.capgemini.startup_service.dto.InvestmentRequestDTO;
+import in.capgemini.startup_service.dto.StartupRequestDTO;
+import in.capgemini.startup_service.entities.CoFounder;
+import in.capgemini.startup_service.repository.StartupRepository;
+import in.capgemini.startup_service.repository.InvestmentRepository;
+import in.capgemini.startup_service.repository.CoFounderRepository;
+import in.capgemini.startup_service.service.StartupService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class StartupServiceImpl implements StartupService {
+
+    @Autowired
+    private StartupRepository startupRepository;
+
+    @Autowired
+    private InvestmentRepository investmentRepository;
+
+    @Autowired
+    private CoFounderRepository coFounderRepository;
+
+    // ✅ Founder → Create Startup
+ // ✅ Create Startup
+    @Override
+    public Startup createStartup(StartupRequestDTO dto, Authentication auth) {
+
+        Startup startup = new Startup();
+        startup.setName(dto.getName());
+        startup.setDescription(dto.getDescription());
+        startup.setDomain(dto.getDomain());
+        startup.setFundingGoal(dto.getFundingGoal());
+        startup.setCreatedBy(auth.getName());
+
+        return startupRepository.save(startup);
+    }
+
+    // 💰 Invest
+    @Override
+    public Investment invest(Long startupId, InvestmentRequestDTO dto, Authentication auth) {
+
+        Startup startup = startupRepository.findById(startupId)
+                .orElseThrow(() -> new RuntimeException("Startup not found"));
+
+        Investment inv = new Investment();
+        inv.setStartupId(startupId);
+        inv.setAmount(dto.getAmount());
+        inv.setInvestorEmail(auth.getName());
+
+        return investmentRepository.save(inv);
+    }
+
+    // 🤝 Join
+    @Override
+    public CoFounder join(Long startupId, CoFounderRequestDTO dto, Authentication auth) {
+
+        // ✅ 1. Check if startup exists
+        Startup startup = startupRepository.findById(startupId)
+                .orElseThrow(() -> new ResourceNotFoundException("Startup not found"));
+
+        // ✅ 2. Prevent duplicate joining (🔥 ADD HERE)
+        if (coFounderRepository.existsByStartupIdAndCoFounderEmail(startupId, auth.getName())) {
+        	throw new DuplicateResourceException("Already joined this startup");
+        }
+
+        // ✅ 3. Save co-founder
+        CoFounder coFounder = new CoFounder();
+        coFounder.setStartupId(startupId);
+        coFounder.setRole(dto.getRole());
+        coFounder.setCoFounderEmail(auth.getName());
+
+        return coFounderRepository.save(coFounder);
+    }
+    // 🔍 Public → View
+    @Override
+    public List<Startup> getAllStartups() {
+        return startupRepository.findAll();
+    }
+}

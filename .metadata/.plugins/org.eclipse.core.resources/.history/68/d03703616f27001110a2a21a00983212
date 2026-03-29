@@ -1,0 +1,18 @@
+package in.capgemini.messaging_service.controller;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/messages")
+public class MessagingController {
+
+    @PostMapping
+    public String sendMessage() {
+        return "Message Sent";
+    }
+
+    @GetMapping("/conversation/{id}")
+    public String getConversation(@PathVariable Long id) {
+        return "Conversation ID: " + id;
+    }
+}

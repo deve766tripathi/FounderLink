@@ -1,0 +1,18 @@
+package in.capgemini.startup_service.config;
+
+import io.swagger.v3.oas.models.*;
+import io.swagger.v3.oas.models.info.*;
+import org.springframework.context.annotation.*;
+
+@Configuration
+public class OpenApiConfig {
+
+    @Bean
+    public OpenAPI customOpenAPI() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("FounderLink Startup Service API")
+                        .version("1.0")
+                        .description("Startup Service APIs for FounderLink project"));
+    }
+}

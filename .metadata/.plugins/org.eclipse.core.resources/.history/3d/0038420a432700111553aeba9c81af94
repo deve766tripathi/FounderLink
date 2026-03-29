@@ -1,0 +1,12 @@
+package in.capgemini.startup_service.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class CoFounderRequestDTO {
+
+    @NotBlank(message = "Role is required")
+    private String role;
+    
+}

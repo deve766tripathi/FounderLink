@@ -1,0 +1,23 @@
+package in.capgemini.user_service;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+    @GetMapping("/{id}")
+    public String getUser(@PathVariable Long id) {
+        return "Get User by ID: " + id;
+    }
+
+    @PutMapping("/{id}")
+    public String updateUser(@PathVariable Long id) {
+        return "Update User: " + id;
+    }
+
+    @GetMapping
+    public String getAllUsers() {
+        return "All Users";
+    }
+}

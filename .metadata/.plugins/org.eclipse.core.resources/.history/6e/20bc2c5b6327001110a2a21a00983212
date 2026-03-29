@@ -1,0 +1,17 @@
+package in.capgemini.team_service.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+public class Team {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Long startupId;
+    private Long userId;
+    private String role;
+}

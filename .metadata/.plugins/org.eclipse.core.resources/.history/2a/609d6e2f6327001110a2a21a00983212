@@ -1,0 +1,21 @@
+package in.capgemini.investment_service.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import in.capgemini.investment_service.repository.InvestmentRepository;
+
+@Service
+public class InvestmentServiceImpl implements InvestmentService {
+
+    @Autowired
+    private InvestmentRepository repo;
+
+    public Investment create(Investment inv) {
+        return repo.save(inv);
+    }
+
+    public List<Investment> getByStartup(Long id) {
+        return repo.findByStartupId(id);
+    }
+}
